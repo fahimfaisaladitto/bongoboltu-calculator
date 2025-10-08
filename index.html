@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="bn" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>বঙ্গবল্টু ক্যালকুলেটর || Bingoboltu Calculator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="loading h-full overflow-hidden">
+    
+    <!-- STATIC BACKGROUND CONTAINER -->
+    <div class="fixed inset-0 z-0">
+        <img src="https://iili.io/KjdXnBs.png" class="w-full h-full object-cover" alt="Architectural Background">
+        <div class="absolute inset-0 bg-black opacity-40"></div>
+        <div id="animation-container" class="absolute inset-0 z-10 pointer-events-none">
+             <img id="bouncing-logo" src="https://iili.io/KjJps0g.png" alt="Bouncing Logo" class="absolute w-28 h-auto opacity-100" style="will-change: transform;">
+        </div>
+    </div>
+
+    <!-- SCROLLABLE CONTENT CONTAINER -->
+    <div class="absolute inset-0 z-20 overflow-y-auto">
+        <div class="min-h-full flex items-center py-8 px-4 sm:py-12">
+            <main class="w-full max-w-3xl mx-auto text-center text-white">
+                
+                <!-- Start Screen -->
+                <div id="start-screen">
+                    <header class="mb-6 pt-4 sm:pt-8">
+                        <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-2" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">বঙ্গবল্টু ক্যালকুলেটর</h1>
+                        <p class="text-base sm:text-lg md:text-xl" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.5);">যাচাই করুন আপনি কতবড় বঙ্গবল্টু</p>
+                    </header>
+                    <div class="glass-effect rounded-xl p-6 sm:p-8">
+                         <p class="text-white text-base sm:text-lg mb-4 sm:mb-6">শুরু করতে নিচের বাটনে ক্লিক করুন।</p>
+                         <button id="start-btn" class="w-full text-lg sm:text-xl text-white font-bold py-3 sm:py-4 px-10 rounded-full blur-button">শুরু করুন</button>
+                    </div>
+                </div>
+        
+                <div id="quiz-container" class="hidden">
+                    <header class="mb-6 pt-4 sm:pt-8">
+                        <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-2" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">বঙ্গবল্টু ক্যালকুলেটর</h1>
+                        <p class="text-base sm:text-lg md:text-xl" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.5);">যাচাই করুন আপনি কতবড় বঙ্গবল্টু</p>
+                    </header>
+        
+                    <div class="mb-4 sm:mb-6 px-2">
+                        <div class="flex justify-between items-center text-xs sm:text-sm font-medium mb-2 text-white">
+                            <span id="question-counter">Question 1 of 10</span>
+                            <span id="progress-percentage">0% Complete</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5 bg-opacity-30">
+                            <div id="progress-bar" class="h-2.5 rounded-full" style="width: 0%; background-color: #008cff;"></div>
+                        </div>
+                    </div>
+                    
+                    <div id="quiz-card" class="glass-effect text-white rounded-xl shadow-2xl p-4 sm:p-6 text-left">
+                        <h2 id="question-text" class="text-lg sm:text-xl md:text-2xl font-semibold mb-4 text-center">বঙ্গবল্টু একজন ভালো মানুষ ছিলো।</h2>
+                        <div id="options-container" class="space-y-3 custom-radio">
+                            <!-- Options will be loaded here -->
+                        </div>
+                        <div class="mt-4 flex justify-between items-center">
+                            <button id="prev-btn" class="text-gray-300 font-medium py-2 px-2 sm:px-4 rounded-lg hover:bg-white/10 transition-colors flex items-center text-sm sm:text-base">
+                                <svg xmlns="http://www.w.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-1 h-4 w-4 sm:h-5 sm:w-5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                                পূর্ববর্তী প্রশ্ন
+                            </button>
+                        </div>
+                    </div>
+                </div>
+        
+                <div id="results-container" class="hidden text-center">
+                     <div id="result-card" class="glass-effect text-white rounded-2xl shadow-2xl p-4 sm:p-6 relative overflow-hidden" style="border-width: 1px; border-color: rgba(255, 255, 255, 0.2);">
+                        <h2 class="text-xl sm:text-2xl font-bold mb-2">বঙ্গবল্টু ক্যালকুলেটর</h2>
+                        
+                        <div class="mx-auto w-14 h-14 sm:w-16 sm:h-16 mb-2">
+                            <svg width="100%" height="100%" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <mask id="checkmarkCutout">
+                                        <rect width="24" height="24" fill="white"></rect>
+                                        <polyline points="18 9 11 16 7 12" stroke="black" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                                    </mask>
+                                </defs>
+                                <circle cx="12" cy="12" r="12" fill="#008cff" mask="url(#checkmarkCutout)"></circle>
+                            </svg>
+                        </div>
+                        
+                        <p class="text-base sm:text-lg font-semibold">আপনি মূলত</p>
+                        <p id="score-percentage-text" class="text-5xl sm:text-7xl font-bold my-0" style="color: #008cff;">0%</p>
+                        <p class="text-xl sm:text-2xl font-bold mb-2">বঙ্গবল্টু</p>
+                        
+                        <p id="result-message" class="text-xs sm:text-sm text-gray-300 mb-4 max-w-xs mx-auto">আপনি দেশের ভবিষ্যৎ।</p>
+                        
+                        <div class="my-4">
+                            <p class="text-xs sm:text-sm font-semibold mb-2 text-gray-300">Score Breakdown</p>
+                            <div class="w-full bg-gray-200 bg-opacity-20 rounded-full h-2.5">
+                                <div id="breakdown-bar" class="h-2.5 rounded-full" style="width: 0%; background-color: #008cff;"></div>
+                            </div>
+                        </div>
+        
+                        <div class="space-y-2 mt-4 mb-6">
+                            <button id="restart-btn" class="w-full text-white font-bold py-3 px-10 rounded-full blur-button text-sm sm:text-base">Take Quiz Again</button>
+                            <button id="download-btn" class="w-full text-white font-bold py-3 px-10 rounded-full blur-button mt-2 text-sm sm:text-base">Download Result</button>
+                        </div>
+                        <div class="absolute bottom-2 right-4 sm:bottom-4 sm:right-8">
+                            <p class="text-sm text-gray-100">@fahimfaisaladitto</p>
+                       </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

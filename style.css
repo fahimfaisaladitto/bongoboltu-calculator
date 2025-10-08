@@ -1,0 +1,74 @@
+html, body {
+    overscroll-behavior-y: contain;
+}
+body {
+    font-family: 'Hind Siliguri', sans-serif;
+    background-color: #0c1a1e;
+    transition: opacity 0.4s ease-in-out;
+}
+body.loading {
+    opacity: 0;
+    visibility: hidden;
+}
+.glass-effect {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+.blur-button {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(100px);
+    -webkit-backdrop-filter: blur(100px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: background-color 0.2s ease-in-out;
+}
+.blur-button:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+.custom-radio input[type="radio"] {
+    display: none;
+}
+.custom-radio .option-container {
+     border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.custom-radio label {
+    position: relative;
+    padding-right: 40px; /* Compacted for mobile */
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background-color 0.2s ease-in-out;
+    color: white;
+}
+.custom-radio label:before {
+    content: '';
+    position: absolute;
+    right: 12px; /* Compacted for mobile */
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+}
+.custom-radio input[type="radio"]:checked + label:before {
+    background-color: #008cff;
+    border-color: #4db8ff;
+}
+.custom-radio input[type="radio"]:checked + label:after {
+    content: '';
+    position: absolute;
+    right: 19px; /* Compacted for mobile */
+    top: 50%;
+    transform: translateY(-50%);
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #fff;
+}
+.custom-radio .option-container:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
