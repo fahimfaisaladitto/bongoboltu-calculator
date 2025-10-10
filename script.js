@@ -158,7 +158,7 @@ downloadBtn.addEventListener('click', () => {
         logging: false
     }).then(canvas => {
         const link = document.createElement('a');
-        link.download = 'jamai-calculator-result.png';
+        link.download = 'jbongoboltu-calculator-result.png';
         link.href = canvas.toDataURL('image/png');
         link.click();
 
@@ -224,3 +224,4 @@ document.addEventListener('DOMContentLoaded', () => {
          y = Math.max(0, Math.min(y, containerHeight - logoHeight));
     });
 });
+
